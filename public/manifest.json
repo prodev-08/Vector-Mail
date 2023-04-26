@@ -1,0 +1,27 @@
+{
+  "id": "/mail",
+  "name": "VectorMail AI",
+  "short_name": "VectorMail",
+  "description": "Smart Email Management with AI-powered insights and intelligent responses.",
+  "start_url": "/mail",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1a73e8",
+  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "categories": ["productivity", "business"],
+  "icons": [
+    {
+      "src": "/VectorMail-New.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/VectorMail-New.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

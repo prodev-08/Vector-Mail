@@ -1,0 +1,34 @@
+const nextJest = require("next/jest");
+
+const createJestConfig = nextJest({
+  dir: "./",
+});
+
+const customJestConfig = {
+  setupFilesAfterEnv: ["<rootDir>/jest.setup.cjs"],
+  testEnvironment: "jest-environment-jsdom",
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/src/$1",
+  },
+  collectCoverageFrom: [
+    "src/**/*.{js,jsx,ts,tsx}",
+    "!src/**/*.d.ts",
+    "!src/**/*.stories.{js,jsx,ts,tsx}",
+    "!src/**/__tests__/**",
+  ],
+  testMatch: [
+    "**/__tests__/**/*.(test|spec|eval).(js|jsx|ts|tsx)",
+    "**/*.(test|spec|eval).(js|jsx|ts|tsx)",
+  ],
+  testPathIgnorePatterns: ["/node_modules/", "/.next/", "/e2e/"],
+  coverageThreshold: {
+    global: {
+      branches: 0,
+      functions: 0,
+      lines: 0,
+      statements: 0,
+    },
+  },
+};
+
+module.exports = createJestConfig(customJestConfig);
